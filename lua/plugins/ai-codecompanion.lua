@@ -54,7 +54,12 @@ local spinner = {
 
 local default_adapter = {
   name = "codex",
-  model = "gpt-6-astra",
+  model = "gpt-6.2-Sol",
+  --name = "gemini",
+  -- Use the Gemini HTTP adapter's default model.
+  --name = "gemini",
+  --name = "codex",
+  --model = "gpt-6-astra",
   --model = "gpt-5.6-luna",
   --model = "gpt-6-astra",
   --model = "gpt-5.6-sol",
@@ -149,6 +154,18 @@ return {
     opts = {
       adapters = {
         http = {
+          -- Store the key with: secret-tool store --label='Gemini API key' service gemini key api_key
+          -- :CodeCompanionChat adapter=gemini
+          gemini = function()
+            return require("codecompanion.adapters").extend("gemini", {
+              env = {
+                api_key = "cmd:secret-tool lookup service gemini key api_key",
+              },
+              schema = {
+                model = { default = "gemini-3.5-flash" },
+              },
+            })
+          end,
           openai = function()
             return require("codecompanion.adapters").extend("openai", {
               env = {
