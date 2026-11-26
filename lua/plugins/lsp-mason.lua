@@ -44,7 +44,6 @@ return {
         "shellcheck", -- Shell script linter
         "sqlfluff", -- SQL linter/formatter
         "ruff", -- Python formatter and linter
-        "rustfmt", -- Rust formatter
         "gofumpt", -- Go formatter
         "golines", -- Go line length formatter
         "goimports", -- Go import organizer
