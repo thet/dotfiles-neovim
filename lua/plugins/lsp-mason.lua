@@ -4,8 +4,8 @@ return {
   -- https://mason-registry.dev/registry/list?search=copilot
   --
   -- Robot Framework
-  -- https://github.com/robocorp/robotframework-lsp
-  -- https://github.com/robocorp/robotframework-lsp/tree/master/robotframework-ls
+  -- https://github.com/robotcodedev/robotcode
+  -- https://robotcode.io/getting-started/
   --
   -- https://github.com/DavidAnson/markdownlint-cli2
   {
@@ -26,7 +26,7 @@ return {
         "gopls", -- Go
         "bash-language-server", -- Bash
         "sqlls", -- SQL
-        "robotframework-lsp",
+        "robotcode",
 
         -- Additional useful language servers
         "json-lsp", -- JSON
