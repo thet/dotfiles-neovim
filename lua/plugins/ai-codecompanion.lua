@@ -426,9 +426,9 @@ return {
               --adapter = "copilot",
               --model = "gpt-4o-mini", -- pin model; default "gpt-5.4-mini" is unsupported
               --adapter = "openai",
-              refresh_every_n_prompts = 0, -- e.g., 3 to refresh after every 3rd user prompt
-              ---Maximum number of times to refresh the title (default: 3)
-              max_refreshes = 3,
+              -- Disable titles beeing re-generated.
+              refresh_every_n_prompts = 0,
+              max_refreshes = 0,
               format_title = function(original_title)
                 -- this can be a custom function that applies some custom
                 -- formatting to the title.
