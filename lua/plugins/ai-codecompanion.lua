@@ -429,11 +429,6 @@ return {
               -- Disable titles beeing re-generated.
               refresh_every_n_prompts = 0,
               max_refreshes = 0,
-              format_title = function(original_title)
-                -- this can be a custom function that applies some custom
-                -- formatting to the title.
-                return original_title
-              end,
             },
 
             ---On exiting and entering neovim, loads the last chat on opening chat
