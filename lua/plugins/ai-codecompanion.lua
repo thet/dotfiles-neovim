@@ -316,6 +316,11 @@ return {
           provider = "default",
         },
         chat = {
+          window = {
+            -- List chat buffers, so they show up in the bufferline and can be
+            -- cycled to/from with :bnext/:bprevious (<C-Right>/<C-Left>).
+            buflisted = true,
+          },
           -- show_references = true,
           -- show_header_separator = false,
           -- show_settings = true,

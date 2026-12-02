@@ -1,6 +1,12 @@
 -- https://github.com/akinsho/bufferline.nvim
 -- Alternatives:
 --   https://github.com/pacha/vem-tabline
+
+-- Custom bufferline icons per filetype: { icon, highlight group }.
+local filetype_icons = {
+  codecompanion = { "󰚩", "Special" }, -- nf-md-robot
+}
+
 return {
   {
     "akinsho/bufferline.nvim",
@@ -17,6 +23,13 @@ return {
         show_close_icon = false,
         persist_buffer_sort = false,
         sort_by = "insert_after_current",
+        -- Returning nil falls back to the default (devicons) lookup.
+        get_element_icon = function(element)
+          local entry = filetype_icons[element.filetype]
+          if entry then
+            return entry[1], entry[2]
+          end
+        end,
       },
     },
   },
