@@ -33,6 +33,7 @@
 -- functions I don't want to write twice.
 
 -- https://github.com/mrjones2014/codecompanion-ui.nvim
+-- https://github.com/olimorris/codecompanion.nvim/discussions/2933
 
 -- Other AI plugins:
 -- https://github.com/yetone/avante.nvim
