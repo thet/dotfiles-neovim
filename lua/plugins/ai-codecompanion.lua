@@ -32,6 +32,8 @@
 -- plenary: full; complete; entire; absolute; unqualified. All the lua
 -- functions I don't want to write twice.
 
+-- https://github.com/mrjones2014/codecompanion-ui.nvim
+
 -- Other AI plugins:
 -- https://github.com/yetone/avante.nvim
 -- https://github.com/coder/claudecode.nvim
@@ -82,6 +84,7 @@ return {
       "ravitemer/codecompanion-history.nvim",
       "ravitemer/mcphub.nvim",
       "franco-ruggeri/codecompanion-spinner.nvim",
+      "mrjones2014/codecompanion-ui.nvim",
     },
     opts = {
       adapters = {
@@ -321,6 +324,9 @@ return {
         },
       },
       extensions = {
+        ui = {
+          enabled = true,
+        },
         history = {
           enabled = true,
           callback = function()
