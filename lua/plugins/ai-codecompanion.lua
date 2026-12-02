@@ -331,6 +331,11 @@ return {
       extensions = {
         ui = {
           enabled = true,
+          callback = function()
+            -- Swap the input window along with the chat when cycling buffers.
+            require("config.codecompanion_ui").setup()
+            return require("codecompanion._extensions.ui")
+          end,
         },
         history = {
           enabled = true,

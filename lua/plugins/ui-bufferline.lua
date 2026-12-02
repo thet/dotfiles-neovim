@@ -24,6 +24,14 @@ end
 local function cycle(cmd)
   return function()
     if is_sidebar_win(0) then
+      -- From a CodeCompanion input box, cycle its own chat window; the input
+      -- follows along (see config/codecompanion_ui.lua).
+      local chat_win = require("config.codecompanion_ui").chat_win_for_input(vim.api.nvim_get_current_win())
+      if chat_win then
+        vim.api.nvim_set_current_win(chat_win)
+        vim.cmd(cmd)
+        return
+      end
       local prev = vim.fn.win_getid(vim.fn.winnr("#"))
       if prev ~= 0 and not is_sidebar_win(prev) then
         vim.api.nvim_set_current_win(prev)
