@@ -149,7 +149,6 @@ return {
       "ravitemer/codecompanion-history.nvim",
       "ravitemer/mcphub.nvim",
       "franco-ruggeri/codecompanion-spinner.nvim",
-      "j-hui/fidget.nvim",
     },
     opts = {
       adapters = {
