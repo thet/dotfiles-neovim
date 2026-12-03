@@ -51,7 +51,8 @@
 
 local default_adapter = {
   name = "codex",
-  model = "gpt-6.2-Sol",
+  model = "gpt-6.2-Astra",
+  --model = "gpt-6.2-Sol",
   --name = "gemini",
   -- Use the Gemini HTTP adapter's default model.
   --name = "gemini",
