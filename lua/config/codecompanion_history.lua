@@ -1,5 +1,113 @@
 local M = {}
 
+---Turn the history extension's Snacks chat picker into a live full-text search.
+---@param opts table Snacks picker options built by the history extension
+---@param history_picker CodeCompanion.History.SnacksPicker
+local function configure_picker(opts, history_picker)
+  local contents = {}
+  local function content(history, save_id)
+    if not contents[save_id] then
+      local chat = history.load_chat(save_id)
+      local messages = {}
+      for _, message in ipairs(chat and chat.messages or {}) do
+        if message.role ~= "system" and type(message.content) == "string" then
+          messages[#messages + 1] = message.content
+        end
+      end
+      contents[save_id] = vim.fn.tolower(table.concat(messages, "\n"))
+    end
+    return contents[save_id]
+  end
+
+  local function contains_all(text, words)
+    for _, word in ipairs(words) do
+      if not text:find(word, 1, true) then
+        return false
+      end
+    end
+    return true
+  end
+
+  local function copy_item(item)
+    return vim.tbl_extend("force", {}, item)
+  end
+
+  opts.live = true
+  -- Keep the finder's ordering: title matches first, then message matches, each by recency.
+  opts.matcher = vim.tbl_extend("force", opts.matcher or {}, { sort = false })
+  opts.format = function(item)
+    local entry = history_picker:format_entry(item)
+    if item.message_count then
+      entry = entry .. string.format("  %d msgs", item.message_count)
+    end
+    return { { entry } }
+  end
+  opts.finder = function(_, ctx)
+    local words = vim.split(vim.fn.tolower(ctx.filter.search), "%s+", { trimempty = true })
+    if #words == 0 then
+      return vim.tbl_map(copy_item, opts.items)
+    end
+
+    return function(add)
+      local remaining = {}
+      for _, item in ipairs(opts.items) do
+        if contains_all(vim.fn.tolower(item.title), words) then
+          add(copy_item(item))
+        else
+          remaining[#remaining + 1] = item
+        end
+      end
+
+      -- Every word must appear somewhere in the title or the non-system messages.
+      local history = require("codecompanion").extensions.history
+      local yield = require("snacks.picker.util.async").yielder(2)
+      for _, item in ipairs(remaining) do
+        local title = vim.fn.tolower(item.title)
+        local text = content(history, item.save_id)
+        local matched = true
+        for _, word in ipairs(words) do
+          if not (title:find(word, 1, true) or text:find(word, 1, true)) then
+            matched = false
+            break
+          end
+        end
+        if matched then
+          add(copy_item(item))
+        end
+        yield()
+      end
+    end
+  end
+end
+
+---Hook into the history extension's Snacks picker for chats (not summaries).
+local function install_picker_search()
+  local SnacksPicker = require("codecompanion._extensions.history.pickers.snacks")
+  if SnacksPicker._full_text_search_installed then
+    return
+  end
+  local browse = SnacksPicker.browse
+  SnacksPicker.browse = function(self)
+    if self.config.item_type ~= "chat" then
+      return browse(self)
+    end
+    -- browse() builds its options inline; adjust them on their way into Snacks.
+    local snacks_picker = require("snacks.picker")
+    local pick = snacks_picker.pick
+    snacks_picker.pick = function(opts)
+      snacks_picker.pick = pick
+      configure_picker(opts, self)
+      return pick(opts)
+    end
+    local ok, err = pcall(browse, self)
+    snacks_picker.pick = pick
+    if not ok then
+      error(err, 0)
+    end
+  end
+  SnacksPicker._full_text_search_installed = true
+end
+
 local project_markers = {
   "pyproject.toml",
   "setup.cfg",
@@ -119,6 +227,8 @@ local function project_name(root)
 end
 
 function M.setup()
+  install_picker_search()
+
   local generator = require("codecompanion._extensions.history.title_generator")
   if generator._context_filter_installed then
     return
