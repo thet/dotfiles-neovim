@@ -117,6 +117,8 @@ local project_markers = {
   "go.mod",
   "pom.xml",
   ".git",
+  "buildout.cfg",
+  "mx.ini",
 }
 
 local function find_root(path)
