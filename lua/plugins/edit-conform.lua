@@ -35,7 +35,8 @@ return {
     opts = {
       formatters = {
         markdownlint = {
-          prepend_args = { "--disable", "MD034" },
+          -- Preserve repeated blank lines, including at the end of the file.
+          prepend_args = { "--disable", "MD012", "MD013", "MD034", "MD047" },
         },
         zpretty = {
           command = "zpretty",
