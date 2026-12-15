@@ -222,6 +222,14 @@ Actions and tools:
 
 ## cheatsheet
 
+Set language
+
+```vim
+set spelllang=de
+set spell
+set nospell
+```
+
 query the value for a setting:
 
 ```vim
