@@ -7,7 +7,8 @@ return {
     opts = {
       linters = {
         markdownlint = {
-          args = { "--stdin", "--disable", "MD034" },
+          -- Allow repeated blank lines and long lines, as in the formatter.
+          args = { "--stdin", "--disable", "MD012", "MD013", "MD034", "MD047" },
         },
       },
       linters_by_ft = {
