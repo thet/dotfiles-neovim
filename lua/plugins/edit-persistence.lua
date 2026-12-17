@@ -4,7 +4,7 @@
 -- load the last session
 vim.keymap.set("n", "<leader>>", function()
   require("persistence").select()
-end)
+end, { desc = "Select session" })
 
 return {
   {

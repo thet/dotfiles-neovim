@@ -27,7 +27,7 @@ end, {})
 
 -- Allow for searching multiple words at once - e.g. `/\vsite-(home|logo)` for site-home and site-logo
 -- Forward search, normal mode: Set search to very magic - makes regex searches the default
-map("n", "/", "/\\v", { noremap = true, silent = true })
+map("n", "/", "/\\v", { desc = "Search forward (very magic)", noremap = true, silent = true })
 -- NOTE: `?` is already taken by git-messenger.
 -- Backwards search, normal mode: Set search to very magic - makes regex searches the default
 --map("n", "?", "?\\v", { noremap = true, silent = true })
