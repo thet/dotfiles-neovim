@@ -228,6 +228,11 @@ local function project_name(root)
   return vim.fs.basename(root)
 end
 
+local function with_project(root, title)
+  local prefix = project_name(root) .. ": "
+  return vim.startswith(title, prefix) and title or prefix .. title
+end
+
 function M.setup()
   install_picker_search()
 
@@ -237,24 +242,19 @@ function M.setup()
   end
 
   local generate = generator.generate
-  generator.generate = function(self, chat, callback, is_refresh)
-    if is_refresh or chat.opts.title then
-      return generate(self, chat, callback, is_refresh)
-    end
-
+  generator.generate = function(self, chat, callback, is_refresh, opts)
     -- History's format_title receives no chat context. Resolve the root before the async request.
     local root = project_root(chat)
     return generate(self, chat, function(title, err)
-      if not chat.opts.title and not err and title and title ~= "" and title ~= "Deciding title..." then
-        local name = project_name(root)
-        if name and name ~= "" then
-          title = name .. ": " .. title
-        end
-      end
-      if not chat.opts.title then
+      local in_progress = title == "Deciding title..." or title == "Refreshing title..."
+      if err or in_progress or not title or title == "" then
         return callback(title, err)
       end
-    end, is_refresh)
+      if not is_refresh and chat.opts.title then
+        return
+      end
+      callback(with_project(root, title))
+    end, is_refresh, opts)
   end
 
   generator._project_prefix_installed = true
