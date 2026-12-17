@@ -161,14 +161,11 @@ return {
             })
           end,
         },
+        -- MCP Hub attaches itself to the ACP adapters and provides all MCP servers.
         acp = {
           -- Claude Code (Uses `claude` CLI)
           claude_code = function()
-            local adapter = require("codecompanion.adapters").extend("claude_code", {
-              defaults = {
-                mcpServers = require("config.mcp").acp_servers(),
-              },
-            })
+            local adapter = require("codecompanion.adapters").extend("claude_code", {})
             -- Use Claude Code's normal ~/.claude/.credentials.json login.
             -- Assign after extend(), because env = {} inside extend() is deep-merged.
             adapter.env = {}
@@ -183,9 +180,6 @@ return {
                   return true
                 end,
               },
-              defaults = {
-                mcpServers = require("config.mcp").acp_servers(),
-              },
             })
             -- Use the `codex login` from ~/.codex/auth.json. An unset variable in
             -- env would be passed on by its name, as if that was the API key.
@@ -197,9 +191,6 @@ return {
           -- Copilot with ACP support (Uses `copilot --acp`)
           copilot_acp = function()
             return require("codecompanion.adapters").extend("copilot_acp", {
-              defaults = {
-                mcpServers = require("config.mcp").acp_servers(),
-              },
               env = {},
               handlers = {
                 auth = function()
@@ -211,9 +202,6 @@ return {
           -- Gemini CLI with ACP support (Uses `gemini --acp`)
           gemini_cli = function()
             local adapter = require("codecompanion.adapters").extend("gemini_cli", {
-              defaults = {
-                mcpServers = require("config.mcp").acp_servers(),
-              },
               handlers = {
                 auth = function()
                   return true
