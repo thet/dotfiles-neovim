@@ -1,5 +1,4 @@
 -- https://github.com/nvim-neo-tree/neo-tree.nvim/tree/main
--- https://github.com/nvim-tree/nvim-web-devicons
 
 -- Alternatives:
 -- https://github.com/nvim-tree/nvim-tree.lua
@@ -16,7 +15,6 @@ return {
     dependencies = {
       "nvim-lua/plenary.nvim",
       "MunifTanjim/nui.nvim",
-      "nvim-tree/nvim-web-devicons",
     },
     lazy = false, -- neo-tree will lazily load itself
     opts = {
