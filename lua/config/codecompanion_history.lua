@@ -232,28 +232,19 @@ function M.setup()
   install_picker_search()
 
   local generator = require("codecompanion._extensions.history.title_generator")
-  if generator._context_filter_installed then
+  if generator._project_prefix_installed then
     return
-  end
-
-  local function without_context(chat)
-    -- History still checks the older message metadata fields.
-    local filtered = vim.tbl_extend("force", {}, chat)
-    filtered.messages = vim.tbl_filter(function(message)
-      return not message.context and not (message._meta and message._meta.tag)
-    end, chat.messages or {})
-    return filtered
   end
 
   local generate = generator.generate
   generator.generate = function(self, chat, callback, is_refresh)
     if is_refresh or chat.opts.title then
-      return generate(self, without_context(chat), callback, is_refresh)
+      return generate(self, chat, callback, is_refresh)
     end
 
     -- History's format_title receives no chat context. Resolve the root before the async request.
     local root = project_root(chat)
-    return generate(self, without_context(chat), function(title, err)
+    return generate(self, chat, function(title, err)
       if not chat.opts.title and not err and title and title ~= "" and title ~= "Deciding title..." then
         local name = project_name(root)
         if name and name ~= "" then
@@ -266,12 +257,7 @@ function M.setup()
     end, is_refresh)
   end
 
-  local count_user_messages = generator._count_user_messages
-  generator._count_user_messages = function(self, chat)
-    return count_user_messages(self, without_context(chat))
-  end
-
-  generator._context_filter_installed = true
+  generator._project_prefix_installed = true
 end
 
 return M
