@@ -233,6 +233,26 @@ local function with_project(root, title)
   return vim.startswith(title, prefix) and title or prefix .. title
 end
 
+---Use the title an ACP agent generates for a new chat, once. Titles which were
+---set manually, refreshed or restored from the history are never replaced.
+local function install_agent_titles()
+  local Subagents = require("codecompanion.acp.subagents")
+  local handle = Subagents.handle_session_update
+  Subagents.handle_session_update = function(self, opts)
+    local title = opts.update.sessionUpdate == "session_info_update" and opts.update.title
+    local chat = type(title) == "string" and self.connection:get_chat(opts.session_id)
+    if not chat then
+      return handle(self, opts)
+    end
+    local current = chat.opts.title or chat.title
+    if title ~= "" and (not current or current == "" or current == chat.opts._auto_title) then
+      chat.opts._auto_title = nil
+      chat:set_title(with_project(project_root(chat), title))
+    end
+    return true -- handled, CodeCompanion must not set the title itself
+  end
+end
+
 function M.setup()
   install_picker_search()
 
@@ -240,6 +260,7 @@ function M.setup()
   if generator._project_prefix_installed then
     return
   end
+  install_agent_titles()
 
   local generate = generator.generate
   generator.generate = function(self, chat, callback, is_refresh, opts)
@@ -253,7 +274,11 @@ function M.setup()
       if not is_refresh and chat.opts.title then
         return callback(chat.opts.title) -- named while the request was running
       end
-      callback(with_project(root, title))
+      title = with_project(root, title)
+      if not is_refresh then
+        chat.opts._auto_title = title
+      end
+      callback(title)
     end, is_refresh, opts)
   end
 
