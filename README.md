@@ -68,6 +68,18 @@ NOTE: Keymaps can change. This info might not be accurate.
 ,> ... session history
 ```
 
+### Language servers
+
+Listed in `lua/plugins/lsp-servers.lua`. A server starts when the first file it
+is responsible for is opened. Biome, Ruff, Tailwind and SQL also need a config
+file in the project.
+
+```
+:checkhealth vim.lsp ... show enabled and running servers
+:lsp stop NAME
+:lsp restart NAME
+```
+
 ### Diagnostic messages
 
 ```
