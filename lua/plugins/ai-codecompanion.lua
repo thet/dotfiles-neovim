@@ -241,6 +241,9 @@ return {
                 i = "<C-x>",
               },
             },
+            -- Disable the default 'gx' mapping for clearing chat
+            -- We want to use 'gx' for opening URLs instead
+            clear = false,
           },
           slash_commands = {
             ["buffer"] = {
@@ -280,17 +283,6 @@ return {
         },
         inline = {
           adapter = default_adapter,
-        },
-      },
-      keymaps = {
-        chat = {
-          -- Disable the default 'gx' mapping for clearing chat
-          -- We want to use 'gx' for opening URLs instead
-          clear = {
-            modes = {
-              n = "", -- Empty string disables the mapping
-            },
-          },
         },
       },
       display = {
