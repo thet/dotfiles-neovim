@@ -174,10 +174,13 @@ map("n", "<C-d>", vim.lsp.buf.hover, { desc = "LSP Hover" })
 -- LspLog: Extend with `clear` subcommand
 vim.api.nvim_create_user_command("LspLog", function(opts)
   if opts.args == "clear" then
-    os.execute("rm ~/.local/state/nvim/lsp.log")
+    local file = io.open(vim.lsp.log.get_filename(), "w") -- truncate, the log may be in use
+    if file then
+      file:close()
+    end
     vim.notify("LSP log cleared", vim.log.levels.INFO)
   else
-    vim.cmd("edit " .. vim.fn.stdpath("state") .. "/lsp.log")
+    vim.cmd.edit(vim.fn.fnameescape(vim.lsp.log.get_filename()))
   end
 end, {
   nargs = "?",
