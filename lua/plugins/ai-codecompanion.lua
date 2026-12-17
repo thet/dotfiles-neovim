@@ -177,12 +177,7 @@ return {
           end,
           -- Codex with ACP support (Uses `codex-acp`)
           codex = function()
-            return require("codecompanion.adapters").extend("codex", {
-              env = {
-                OPENAI_API_KEY = "CODEX_API_KEY", -- References $OPENAI_API_KEY from environment
-                -- Using Gnome Keyring secrets storage
-                --OPENAI_API_KEY = "cmd:secret-tool lookup service openai key api_key",
-              },
+            local adapter = require("codecompanion.adapters").extend("codex", {
               handlers = {
                 auth = function()
                   return true
@@ -192,6 +187,12 @@ return {
                 mcpServers = require("config.mcp").acp_servers(),
               },
             })
+            -- Use the `codex login` from ~/.codex/auth.json. An unset variable in
+            -- env would be passed on by its name, as if that was the API key.
+            -- $CODEX_API_KEY and $OPENAI_API_KEY are inherited, if they are set.
+            adapter.env = {}
+
+            return adapter
           end,
           -- Copilot with ACP support (Uses `copilot --acp`)
           copilot_acp = function()
@@ -209,17 +210,19 @@ return {
           end,
           -- Gemini CLI with ACP support (Uses `gemini --acp`)
           gemini_cli = function()
-            return require("codecompanion.adapters").extend("gemini_cli", {
+            local adapter = require("codecompanion.adapters").extend("gemini_cli", {
               defaults = {
                 mcpServers = require("config.mcp").acp_servers(),
               },
-              env = {},
               handlers = {
                 auth = function()
                   return true
                 end,
               },
             })
+            adapter.env = {} -- see codex
+
+            return adapter
           end,
         },
       },
