@@ -37,6 +37,12 @@ return {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
+        ["*"] = {
+          keys = {
+            { "<leader>cl", false }, -- used for copying the file path
+          },
+        },
+
         -- By filetype
         html = {},
         cssls = {},
