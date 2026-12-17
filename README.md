@@ -26,13 +26,19 @@ pnpm install \
     "@agentclientprotocol/claude-agent-acp" \
     "@anthropic-ai/claude-code" \
     "@github/copilot" \
-    "@google/gemini-cli" \
     "@openai/codex" \
     "@zed-industries/codex-acp" \
     "copilot-api"
 
 # Run post-install script for claude
 node run node_modules/@anthropic-ai/claude-code/install.cjs
+```
+
+Antigravity CLI, for Google's models in ACP mode:
+
+```bash
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+agy acp --login
 ```
 
 With this setup running, switch Copilot on with `,ac` and log in via:
@@ -242,6 +248,7 @@ by this command, never automatically.
 
 ```
 :CodeCompanionChat adapter=codex
+:CodeCompanionChat adapter=antigravity
 ```
 
 ### MCP
