@@ -281,26 +281,6 @@ return {
         inline = {
           adapter = default_adapter,
         },
-        --background = {
-        --  chat = {
-        --    callbacks = {
-        --      ["on_ready"] = {
-        --        actions = {
-        --          {
-        --            path = "interactions.background.builtin.chat_make_title",
-        --            adapter = { name = "copilot" },
-        --          },
-        --        },
-        --        -- Enable "on_ready" callback which contains the title generation action
-        --        enabled = true,
-        --      },
-        --    },
-        --    opts = {
-        --      -- Enable background interactions generally
-        --      enabled = true,
-        --    },
-        --  },
-        --},
       },
       keymaps = {
         chat = {
