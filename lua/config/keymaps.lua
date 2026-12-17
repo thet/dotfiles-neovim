@@ -198,3 +198,6 @@ map("n", "<leader>p", function()
     vim.lsp.inlay_hint.enable(true)
   end
 end, { desc = "Toggle inlay hints" })
+
+-- Python: project config for ty
+map("n", "<leader>cy", "<cmd>TyConfig<CR>", { desc = "Edit ty.toml of the project" })

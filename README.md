@@ -80,6 +80,17 @@ file in the project.
 :lsp restart NAME
 ```
 
+### Python paths for ty
+
+The virtualenv, the source directories and the paths from a buildout's
+`bin/instance` are detected, see `lua/config/ty.lua`. If that isn't right for a
+project, create a `ty.toml`, prefilled with the detected paths. It replaces the
+detection, and saving it restarts ty.
+
+```
+,cy or :TyConfig ... edit or create the ty.toml of the project
+```
+
 ### Diagnostic messages
 
 ```
