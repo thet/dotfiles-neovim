@@ -251,7 +251,7 @@ function M.setup()
         return callback(title, err)
       end
       if not is_refresh and chat.opts.title then
-        return
+        return callback(chat.opts.title) -- named while the request was running
       end
       callback(with_project(root, title))
     end, is_refresh, opts)
