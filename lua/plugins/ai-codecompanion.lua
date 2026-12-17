@@ -99,7 +99,7 @@ return {
                 api_key = "cmd:secret-tool lookup service gemini key api_key",
               },
               schema = {
-                model = { default = "gemini-3.5-flash" },
+                model = { default = "gemini-3.8-flash" },
               },
             })
           end,
