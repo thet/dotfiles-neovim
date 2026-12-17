@@ -99,7 +99,11 @@ return {
                 api_key = "cmd:secret-tool lookup service gemini key api_key",
               },
               schema = {
-                model = { default = "gemini-3.8-flash" },
+                model = {
+                  default = "gemini-3.8-flash",
+                  -- In January 2027, when 3.8 flash costs double than before, use the newer model.
+                  -- default = "gemini-4-hydrogen"
+                },
               },
             })
           end,
