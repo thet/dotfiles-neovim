@@ -19,5 +19,10 @@ return {
       "nvim-tree/nvim-web-devicons",
     },
     lazy = false, -- neo-tree will lazily load itself
+    opts = {
+      filesystem = {
+        hijack_netrw_behavior = "disabled", -- directories are opened by filebeagle
+      },
+    },
   },
 }
