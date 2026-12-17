@@ -274,7 +274,8 @@ function M.setup()
       if not is_refresh and chat.opts.title then
         return callback(chat.opts.title) -- named while the request was running
       end
-      title = with_project(root, title)
+      -- Small models like to wrap titles in Markdown emphasis or quotes.
+      title = with_project(root, vim.trim((title:gsub('[*"`]', ""))))
       if not is_refresh then
         chat.opts._auto_title = title
       end
