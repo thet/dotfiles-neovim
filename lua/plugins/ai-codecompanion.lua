@@ -199,18 +199,22 @@ return {
               },
             })
           end,
-          -- Gemini CLI with ACP support (Uses `gemini --acp`)
-          gemini_cli = function()
-            local adapter = require("codecompanion.adapters").extend("gemini_cli", {
+          -- Antigravity, Google's successor of Gemini CLI (Uses `agy acp`)
+          -- Login with: agy acp --login
+          -- CodeCompanion has no adapter for it, OpenCode's is the same except for the command.
+          antigravity = function()
+            return require("codecompanion.adapters").extend("opencode", {
+              name = "antigravity",
+              formatted_name = "Antigravity",
+              commands = {
+                default = { "agy", "acp" },
+              },
               handlers = {
                 auth = function()
                   return true
                 end,
               },
             })
-            adapter.env = {} -- see codex
-
-            return adapter
           end,
         },
       },
