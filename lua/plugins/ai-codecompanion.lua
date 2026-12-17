@@ -417,8 +417,7 @@ return {
             show_result_in_chat = true, -- Show tool results directly in chat buffer
             format_tool = nil, -- function(tool_name:string, tool: CodeCompanion.Agent.Tool) : string Function to format tool names to show in the chat buffer
             -- MCP Resources
-            -- MCP Hub still uses the removed chat.variables API (upstream #278).
-            make_vars = false,
+            make_vars = true, -- Make MCP resources available as #{mcp:server:resource}
             -- MCP Prompts
             make_slash_commands = true, -- Add MCP prompts as /slash commands
           },
