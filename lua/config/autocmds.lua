@@ -28,25 +28,8 @@ vim.api.nvim_create_autocmd({ "BufLeave", "FocusLost", "InsertEnter", "WinLeave"
   end,
 })
 
--- Force "indent" as foldmethod, even if TreeSitter or others have set it differently
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "javascript", "typescript", "typescriptreact", "json" },
-  callback = function()
-    vim.opt_local.foldmethod = "indent"
-    vim.opt_local.foldexpr = "0"
-  end,
-  desc = "Force indent folding for JS/TS/JSON files",
-})
-
--- TreeSitter-based folding for HTML/XML/XHTML (handles tag structure regardless of indentation)
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "html", "xml", "xhtml" },
-  callback = function()
-    vim.opt_local.foldmethod = "expr"
-    vim.opt_local.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-  end,
-  desc = "TreeSitter folding for HTML/XML/XHTML files",
-})
+-- Folding methods per filetype
+require("config.folds").setup()
 
 vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
   pattern = "*.zcml",

@@ -64,6 +64,9 @@ return {
       opts.indent = opts.indent or {}
       opts.indent.enable = true
 
+      -- Folding is handled in config/folds.lua.
+      opts.folds = { enable = false }
+
       return opts
     end,
 

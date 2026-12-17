@@ -36,6 +36,8 @@ return {
   {
     "neovim/nvim-lspconfig",
     opts = {
+      -- Folding is handled in config/folds.lua.
+      folds = { enabled = false },
       servers = {
         ["*"] = {
           keys = {

@@ -91,6 +91,14 @@ detection, and saving it restarts ty.
 ,cy or :TyConfig ... edit or create the ty.toml of the project
 ```
 
+### Folding
+
+Indent by default, treesitter for HTML, XML, page templates and Markdown.
+
+```
+,z ... switch the window to the next method: indent, treesitter, lsp
+```
+
 ### Diagnostic messages
 
 ```

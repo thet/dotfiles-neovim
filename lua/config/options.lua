@@ -5,7 +5,7 @@
 -- set leader
 vim.g.mapleader = ","
 
--- default foldmethod indent.
+-- default foldmethod indent. Exceptions and switching: config/folds.lua
 vim.opt.foldmethod = "indent"
 
 -- Define the LazyVim picker implementation.
