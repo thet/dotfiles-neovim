@@ -35,10 +35,10 @@ pnpm install \
 node run node_modules/@anthropic-ai/claude-code/install.cjs
 ```
 
-With this setup running, log in to Copilot via:
+With this setup running, switch Copilot on with `,ac` and log in via:
 
 ```
-:Copilot auth
+:LspCopilotSignIn
 ```
 
 Maybe necessary:
@@ -97,6 +97,15 @@ Indent by default, treesitter for HTML, XML, page templates and Markdown.
 
 ```
 ,z ... switch the window to the next method: indent, treesitter, lsp
+```
+
+### Copilot completion
+
+Off by default. No process is running until it is switched on.
+
+```
+,ac ... toggle Copilot for this session
+:LspCopilotSignIn ... log in, when it is switched on
 ```
 
 ### Diagnostic messages

@@ -1,3 +1,6 @@
+-- Disabled. Copilot completion works without these plugins and is switched on
+-- with <leader>ac, see config/copilot.lua. This is kept for the next edit
+-- suggestions (NES). Don't enable both.
 if true then
   return {}
 end

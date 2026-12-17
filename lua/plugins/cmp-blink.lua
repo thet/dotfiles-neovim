@@ -53,9 +53,10 @@ return {
             score_offset = 100,
             async = true,
 
+            -- Only when switched on with <leader>ac (see config/copilot.lua).
             -- 🔐 Disable copilot for secret files.
             enabled = function()
-              return not utils.is_secrets_file()
+              return require("config.copilot").is_enabled() and not utils.is_secrets_file()
             end,
           },
         },

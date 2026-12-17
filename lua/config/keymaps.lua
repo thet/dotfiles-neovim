@@ -205,3 +205,8 @@ end, { desc = "Toggle inlay hints" })
 
 -- Python: project config for ty
 map("n", "<leader>cy", "<cmd>TyConfig<CR>", { desc = "Edit ty.toml of the project" })
+
+-- Copilot: off by default
+map("n", "<leader>ac", function()
+  require("config.copilot").toggle()
+end, { desc = "Toggle Copilot" })
