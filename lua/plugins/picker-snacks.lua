@@ -11,6 +11,10 @@
 -- https://github.com/jhawthorn/fzy
 -- https://github.com/sharkdp/fd
 return {
+  -- Free keys which are used below.
+  { "folke/which-key.nvim", keys = { { "<leader>?", false } } },
+  { "folke/noice.nvim", keys = { { "<leader>sn", false } } },
+
   {
     "folke/snacks.nvim",
     opts = {
