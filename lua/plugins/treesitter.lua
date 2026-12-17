@@ -27,7 +27,6 @@ return {
         "jsx", -- JavaScript JSX
         "json", -- JSON files
         "json5", -- JSON5 files
-        "jsonc", -- JSON with comments
         "yaml", -- YAML files
         "toml", -- TOML files (common in Rust/Python projects)
         "markdown", -- Markdown files
@@ -64,15 +63,6 @@ return {
 
       opts.indent = opts.indent or {}
       opts.indent.enable = true
-
-      opts.incremental_selection = opts.incremental_selection or {}
-      opts.incremental_selection.enable = true
-      opts.incremental_selection.keymaps = {
-        init_selection = "<C-space>",
-        node_incremental = "<C-space>",
-        scope_incremental = "<C-s>",
-        node_decremental = "<M-space>",
-      }
 
       return opts
     end,
