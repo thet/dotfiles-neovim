@@ -252,11 +252,13 @@ Start:
 :MCPHub
 ```
 
-MCP chrome_devtools configured for codex.
+MCP servers are configured in `~/mcpservers.json` and provided to all chat
+adapters by MCP Hub.
+
 Example prompt:
 
 ```
-Please connect to localhost:3000 via the provided chrome_devtools MCP server and tell me, if you can render the page.
+Please connect to localhost:3000 via the provided firefox-devtools MCP server and tell me, if you can render the page.
 ```
 
 Actions and tools:
