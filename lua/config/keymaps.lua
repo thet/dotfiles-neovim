@@ -134,8 +134,6 @@ map("n", "<leader>j", function()
   pcall(vim.treesitter.start, bufnr)
 end, { desc = "Join paragraph (TS stop/start)", silent = true, noremap = true })
 
-map("n", "<leader>j", "vipJ^", { desc = "Join paragraph (vipJ^)", noremap = true, silent = true })
-
 -- Split each sentence onto its own line within the paragraph
 -- Matches ., ?, !, ; followed by spaces and inserts a newline after the punctuation.
 map(
