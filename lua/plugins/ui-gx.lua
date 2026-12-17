@@ -10,7 +10,6 @@ return {
   init = function()
     vim.g.netrw_nogx = 1 -- disable netrw's gx mapping.
   end,
-  dependencies = { "nvim-lua/plenary.nvim" },
   submodules = false, -- not needed, submodules are required only for tests
   opts = {
     open_browser_app = "xdg-open", -- specify your browser app; default for macOS is "open", Linux "xdg-open" and Windows "powershell.exe"
