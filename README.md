@@ -188,6 +188,14 @@ gh ... history
 r / <M-r> ... rename
 d / <M-d> ... delete
 <C-y> / <C-y> ... duplicate
+p / <M-p> ... toggle current project / all chats
+```
+
+Generate a new title for the current chat. Manually set titles are only changed
+by this command, never automatically.
+
+```
+:CodeCompanionHistoryRefreshTitle
 ```
 
 ### ACP mode
