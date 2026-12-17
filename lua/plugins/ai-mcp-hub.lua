@@ -12,9 +12,6 @@
 return {
   {
     "ravitemer/mcphub.nvim",
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-    },
     -- Use the central installation and provide Node for launches outside a shell.
     init = function()
       require("config.mcp").setup_path()
